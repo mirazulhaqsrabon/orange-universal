@@ -1,23 +1,24 @@
 name: orange
 
 on:
-  schedule:
-    - cron: "0 */24 * * *"
+  workflow_dispatch:
   push:
     branches:
       - main
       - master
       - feature/xed-ai-settings-demo
   pull_request:
+    branches:
+      - main
+      - master
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: orange
+    name: Build extension
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,14 +29,15 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Make scripts executable
-        run: chmod +x ./gradlew && chmod +x ./compileDebug && chmod +x ./compileRelease
+      - name: Make build scripts executable
+        run: chmod +x ./gradlew ./compileDebug ./compileRelease
 
-      - name: Compile Debug
+      - name: Compile and package debug extension
         run: ./compileDebug
 
-      - name: Upload ZIP
+      - name: Upload extension ZIP
         uses: actions/upload-artifact@v4
         with:
           name: extension-build
           path: output/*.zip
+          if-no-files-found: error
