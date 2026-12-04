@@ -1,27 +1,50 @@
 package io.github.orange.universal
 
 import androidx.annotation.Keep
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import com.rk.extension.ExtensionAPI
 import com.rk.extension.ExtensionContext
-import com.rk.utils.toast
+import com.rk.extension.api.DynamicRoute
+import com.rk.icons.Icon
+import com.rk.settings.SettingsCategory
+import com.rk.settings.SettingsRegistry
 
 @Keep
 @Suppress("unused")
 class Main(context: ExtensionContext) : ExtensionAPI(context) {
+    private var aiSettingsCategory: SettingsCategory? = null
+    private var aiSettingsRoute: DynamicRoute? = null
+
     override fun onLoad() {
-        // Called only once when extension is loaded
-        // NOTE: Might get called even before the main activity or any UI context is available
+        registerAiSettingsDemo()
+    }
 
-        val res = context.resources
-        val text = res.getString(R.string.hello_world)
-        toast(text)
+    private fun registerAiSettingsDemo() {
+        aiSettingsCategory =
+            SettingsCategory(
+                    label = "AI Assistant",
+                    description = "AI provider, model and coding assistant preferences",
+                    icon = Icon.VectorIcon(Icons.Default.Star),
+                    route = AI_SETTINGS_ROUTE,
+                )
+                .also(SettingsRegistry::registerCategory)
 
-        // The extension will stay in memory until the app is killed by system or force stopped
-        // For more information, view the official documentation: https://xed-editor.github.io/Xed-Docs/docs/extensions/
+        aiSettingsRoute =
+            DynamicRoute(AI_SETTINGS_ROUTE) { _, _ ->
+                AiSettingsDemoScreen()
+            }.also(SettingsRegistry::registerRoute)
     }
 
     override fun onDispose() {
-        // Any running tasks by your extension should be stopped after this function call
-        // NOTE: Make sure to also unregister all commands, language servers, etc.
+        aiSettingsCategory?.let(SettingsRegistry::unregisterCategory)
+        aiSettingsCategory = null
+
+        aiSettingsRoute?.let(SettingsRegistry::unregisterRoute)
+        aiSettingsRoute = null
+    }
+
+    private companion object {
+        const val AI_SETTINGS_ROUTE = "orange_ai_settings_demo"
     }
 }
