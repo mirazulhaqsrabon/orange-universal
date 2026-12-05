@@ -85,6 +85,7 @@ fun AiSettingsDemoScreen() {
         }
         if (page == "settings") {
             AiDemoSettings(
+                modifier = Modifier.weight(1f),
                 provider = provider,
                 onProvider = { provider = it },
                 model = model,
@@ -203,6 +204,7 @@ private fun MessageBubble(message: DemoMessage) {
 
 @Composable
 private fun ToolActivityCard() {
+    var activityNotice by remember { mutableStateOf("") }
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -220,9 +222,10 @@ private fun ToolActivityCard() {
                 Text("Prepare a change plan", style = MaterialTheme.typography.bodySmall)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = {}) { Text("Approve") }
-                TextButton(onClick = {}) { Text("Review diff") }
+                TextButton(onClick = { activityNotice = "Demo approval recorded. No files were changed." }) { Text("Approve") }
+                TextButton(onClick = { activityNotice = "Diff preview is a visual placeholder in this demo." }) { Text("Review diff") }
             }
+            if (activityNotice.isNotBlank()) Text(activityNotice, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
             Text("Sample activity only; these actions do not execute.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -230,6 +233,7 @@ private fun ToolActivityCard() {
 
 @Composable
 private fun AiDemoSettings(
+    modifier: Modifier = Modifier,
     provider: String,
     onProvider: (String) -> Unit,
     model: String,
@@ -242,7 +246,7 @@ private fun AiDemoSettings(
     onNotice: (String) -> Unit
 ) {
     Column(
-        modifier = Modifier.weight(1f, fill = true).verticalScroll(rememberScrollState()),
+        modifier = modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         SettingsGroup("Provider & model", "Choose which AI service the future agent will use.") {
