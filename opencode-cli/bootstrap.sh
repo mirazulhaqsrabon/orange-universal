@@ -33,11 +33,11 @@ if [[ ! -f "$TARGET/LICENSE" ]]; then
   echo "Warning: upstream LICENSE file was not found at the expected path." >&2
 fi
 
-if [[ ! -f "$TARGET/opencode.json" ]]; then
-  cp "$ROOT/opencode-cli/config.example.json" "$TARGET/opencode.json"
+if [[ ! -f "$ROOT/opencode-cli/agent.config.json" ]]; then
+  cp "$ROOT/opencode-cli/agent.config.example.json" "$ROOT/opencode-cli/agent.config.json"
 fi
 
-# Add a local ignore rule without replacing upstream ignore rules.
+# Keep generated engine config and API credentials out of Git.
 if [[ -f "$TARGET/.gitignore" ]]; then
   if ! grep -qxF 'opencode.json' "$TARGET/.gitignore"; then
     printf '\n# Local API credentials\nopencode.json\n' >> "$TARGET/.gitignore"
@@ -49,7 +49,6 @@ fi
 echo
 echo "OpenCode source imported into: $TARGET"
 echo "Next:"
-echo "  1. Edit vendor/opencode/opencode.json and add your API key/model."
-echo "  2. cd vendor/opencode"
-echo "  3. bun install"
-echo "  4. bun run dev"
+echo "  1. Edit opencode-cli/agent.config.json"
+echo "  2. Run: cd vendor/opencode && bun install"
+echo "  3. Return to repository root and run: bash opencode-cli/run.sh"
