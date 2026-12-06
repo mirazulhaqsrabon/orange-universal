@@ -16,3 +16,7 @@ app/libs/sdk.jar
 .externalNativeBuild
 .cxx
 local.properties
+
+# OpenCode CLI local credentials/config
+/opencode-cli/agent.config.json
+/vendor/opencode/opencode.json
