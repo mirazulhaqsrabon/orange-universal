@@ -51,7 +51,7 @@ const config = {
       "models": {
         [modelID]: {
           "name": modelID,
-          "modelID"
+          modelID: modelID
         }
       }
     }
