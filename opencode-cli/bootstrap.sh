@@ -37,11 +37,6 @@ if [[ ! -f "$TARGET/opencode.json" ]]; then
   cp "$ROOT/opencode-cli/config.example.json" "$TARGET/opencode.json"
 fi
 
-cat > "$TARGET/.gitignore.local" <<'EOF'
-# Local credentials/configuration: do not commit
-opencode.json
-EOF
-
 # Add a local ignore rule without replacing upstream ignore rules.
 if [[ -f "$TARGET/.gitignore" ]]; then
   if ! grep -qxF 'opencode.json' "$TARGET/.gitignore"; then
